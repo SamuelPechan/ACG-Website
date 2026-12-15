@@ -2,6 +2,8 @@
 
 This repository contains the ACG marketing site: a responsive, dependency-free static website built with HTML, CSS, and JavaScript.
 
+The site includes basic technical SEO foundations: a descriptive title and meta description, canonical and social metadata, structured `WebSite` data, `robots.txt`, and a sitemap.
+
 ## Run locally
 
 Open `index.html` in a browser, or run a local server from this folder:
