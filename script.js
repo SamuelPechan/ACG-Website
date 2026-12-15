@@ -26,7 +26,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
-const contactEmail = "hello@acg.example"; // Replace before launch.
+const contactEmail = "acgconsultingla@gmail.com";
 
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
@@ -35,8 +35,20 @@ if (contactForm) {
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const message = String(formData.get("message") || "").trim();
-    const subject = encodeURIComponent(`ACG inquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const subject = encodeURIComponent(`ACG inquiry from ${name || "website visitor"}`);
+    const messageDetails = message || "No additional details were provided. Please follow up to learn what this person would like to automate or improve.";
+    const body = encodeURIComponent([
+      "Hi ACG,",
+      "",
+      "I’m reaching out through the ACG website.",
+      `Name: ${name || "Not provided"}`,
+      `Email: ${email || "Not provided"}`,
+      "",
+      "What keeps taking time:",
+      messageDetails,
+      "",
+      "I’d like to learn whether ACG can help give time back through practical automation.",
+    ].join("\n"));
 
     if (formStatus) formStatus.textContent = "Opening your email app…";
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
