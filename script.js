@@ -47,7 +47,7 @@ if (contactForm) {
       "What keeps taking time:",
       messageDetails,
       "",
-      "I’d like to learn whether ACG can help give time back through practical automation.",
+      "I’d like to explore whether an AI chatbot, assistant, or workflow improvement could help my business.",
     ].join("\n"));
 
     if (formStatus) formStatus.textContent = "Opening your email app…";
